@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal Latihan JavaScript</title>
+</head>
+<body>
+    <script>
+        // SOAL 1: Kasir Warung Kopi
+        let namaToko = "Kasir Warung Kopi";
+        let hargaBarang = 5000;
+        let jumlahBeli = 6;
+        let diskon = 0.1;
+
+        let totalHarga = hargaBarang * jumlahBeli;
+        let potongan = totalHarga * diskon;
+        let hargaAkhir = totalHarga - potongan;
+
+        console.log("Toko:", namaToko);
+        console.log("Jumlah Gelas:", jumlahBeli);
+        console.log("Total:", totalHarga);
+        console.log("Diskon:", potongan);
+        console.log("Bayar:", hargaAkhir);
+        console.log("Selamat! anda mendapatkan diskon 10%")
+
+
+        // SOAL 2: Sistem Penilaian Ujian Sekolah
+        let nilaiTeori = 100;
+        let nilaiPraktik = 85;
+        let nilaiAkhir = (0.6 * nilaiTeori) + (0.4 * nilaiPraktik);
+
+        if (nilaiAkhir >= 90) {
+            kategori = "LULUS DENGAN PUJIAN";
+        } else if(nilaiAkhir >= 75) {
+            kategori = "LULUS";
+        } else if(nilaiTeori >= 75 || nilaiPraktik >= 75) {
+            kategori = "TIDAK LULUS, Nilai Tidak Memenuhi Syarat";
+        } else {
+            kategori = "TIDAK LULUS";
+        }
+
+        console.log(`Teori: ${nilaiTeori}, Praktik ${nilaiPraktik}`);
+        console.log(`Nilai Akhir: ${nilaiAkhir}. Status: ${kategori}`);
+
+
+        // SOAL 3: Kalkulator Parkir Mall
+        let kendaraan = "mobil";
+        let durasi = 3;
+        let Member = true;
+        let discount = Member ? 0.15 : 0;
+        let kartuHilang = false;
+        let jamPertama;
+        let jamBerikutnya;
+        let tarifMax;
+        let total;
+
+        if (kendaraan == "motor") {
+            jamPertama = 2000;
+            jamBerikutnya = 1000;
+            tarifMax = 10000;
+        } else if (kendaraan == "mobil") {
+            jamPertama = 5000;
+            jamBerikutnya = 2000;
+            tarifMax = 25000;
+        }
+
+        if (kartuHilang) {
+            console.log("Denda hilang kartu: Rp 50000");
+            console.log("Diskon member tidak berlaku");
+            console.log("Total: Rp 50000");
+        } else {
+            let durasiBulat = Math.ceil(durasi);
+
+            if (durasiBulat === 1) {
+                total = jamPertama;
+            } else {
+                total = jamPertama + (durasiBulat - 1) * jamBerikutnya;
+            }
+
+            console.log("Tarif: Rp " + total);
+
+            if (total > tarifMax) {
+                total = tarifMax;
+                console.log("Tarif maksimal berlaku: Rp " + tarifMax);
+            }
+
+            if (Member) {
+                let potongan = total * discount;
+                total = total - potongan;
+                console.log("Diskon member 15%: Rp " + potongan);
+            }
+
+            console.log("Total: Rp " + total);
+        }
+    </script>
+</body>
+</html>
